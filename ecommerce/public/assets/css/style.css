@@ -10,3 +10,7 @@ a:hover { color: var(--accent); }
 
 .bouton { display: inline-block; border-radius: 999px; padding: 16px 32px;
           font-weight: 700; background: var(--accent); color: #fff; }
+
+.carte-categorie:nth-child(even) {
+  margin-top: 56px;
+}

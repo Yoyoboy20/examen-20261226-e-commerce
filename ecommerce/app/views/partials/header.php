@@ -7,9 +7,11 @@
 
     <nav style="display:flex;flex-wrap:wrap;gap:8px 32px;font-size:15px;font-weight:500">
         <a href="/" style="padding:10px 0">Accueil</a>
-        <a href="/categorie/1" style="padding:10px 0">Femmes</a>
-        <a href="/categorie/2" style="padding:10px 0">Hommes</a>
-        <a href="/categorie/3" style="padding:10px 0">Enfants</a>
+        <?php foreach ($categories as $categorie): ?>
+    <a href="/categorie/<?= (int) $categorie['id'] ?>" style="padding:10px 0">
+        <?= htmlspecialchars($categorie['nom'], ENT_QUOTES, 'UTF-8') ?>
+    </a>
+<?php endforeach; ?>
         <a href="/produits" style="padding:10px 0">Produits</a>
         <a href="/#contact" style="padding:10px 0">À propos</a>
         <a href="/#contact" style="padding:10px 0">Contact</a>

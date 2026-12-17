@@ -8,9 +8,11 @@
 
         <div style="display:flex;flex-direction:column;gap:10px;font-size:14px">
             <b style="color:#F5EFE6;font-size:15px">Boutique</b>
-            <a href="/categorie/1" style="padding:4px 0">Femmes</a>
-            <a href="/categorie/2" style="padding:4px 0">Hommes</a>
-            <a href="/categorie/3" style="padding:4px 0">Enfants</a>
+            <?php foreach ($categories as $categorie): ?>
+                <a href="/categorie/<?= (int) $categorie['id'] ?>" style="padding:4px 0">
+                    <?= htmlspecialchars($categorie['nom'], ENT_QUOTES, 'UTF-8') ?>
+                </a>
+            <?php endforeach; ?>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:10px;font-size:14px">

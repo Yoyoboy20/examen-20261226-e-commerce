@@ -18,10 +18,11 @@
 
 <div style="background:#4F5B3A;color:#F5EFE6;overflow:hidden">
     <div style="max-width:1280px;margin:0 auto;padding:34px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:40px">
-        <a href="/categorie/1">Femmes</a>
-        <a href="/categorie/2">Hommes</a>
-        <a href="/categorie/3">Enfants</a>
-        <a href="/categorie/4">Accessoires</a>
+        <?php foreach ($categories as $categorie): ?>
+    <a href="/categorie/<?= (int) $categorie['id'] ?>">
+        <?= htmlspecialchars($categorie['nom'], ENT_QUOTES, 'UTF-8') ?>
+    </a>
+<?php endforeach; ?>
     </div>
 </div>
 
@@ -31,10 +32,24 @@
         <p style="margin:0;max-width:380px;color:#4A433A">Chaque univers a sa collection, ses coupes et ses nouveautés de la saison.</p>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:28px;align-items:start">
-        <a href="/categorie/1" style="display:flex;flex-direction:column;gap:14px"><img src="/assets/images/women-01.jpg" alt="Femmes" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0"><span style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Fraunces',Georgia,serif;font-size:28px">Femmes</span><span style="font-size:13px;color:#6B6358">01</span></span></a>
-        <a href="/categorie/2" style="display:flex;flex-direction:column;gap:14px;margin-top:56px"><img src="/assets/images/men-02.jpg" alt="Hommes" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0"><span style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Fraunces',Georgia,serif;font-size:28px">Hommes</span><span style="font-size:13px;color:#6B6358">02</span></span></a>
-        <a href="/categorie/3" style="display:flex;flex-direction:column;gap:14px"><img src="/assets/images/kid-01.jpg" alt="Enfants" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0"><span style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Fraunces',Georgia,serif;font-size:28px">Enfants</span><span style="font-size:13px;color:#6B6358">03</span></span></a>
-        <a href="/categorie/4" style="display:flex;flex-direction:column;gap:14px;margin-top:56px"><img src="/assets/images/baner-right-image-04.jpg" alt="Accessoires" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0"><span style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Fraunces',Georgia,serif;font-size:28px">Accessoires</span><span style="font-size:13px;color:#6B6358">04</span></span></a>
+        <?php foreach ($categories as $categorie): ?>
+            <a href="/categorie/<?= (int) $categorie['id'] ?>"
+               class="carte-categorie"
+               style="display:flex;flex-direction:column;gap:14px">
+                <img
+                    src="/assets/images/<?= htmlspecialchars($categorie['image'], ENT_QUOTES, 'UTF-8') ?>"
+                    alt="<?= htmlspecialchars($categorie['nom'], ENT_QUOTES, 'UTF-8') ?>"
+                    style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0">
+                <span style="display:flex;justify-content:space-between;align-items:baseline">
+                    <span style="font-family:'Fraunces',Georgia,serif;font-size:28px">
+                        <?= htmlspecialchars($categorie['nom'], ENT_QUOTES, 'UTF-8') ?>
+                    </span>
+                    <span style="font-size:13px;color:#6B6358">
+                        <?= sprintf('%02d', $categorie['id']) ?>
+                    </span>
+                </span>
+            </a>
+        <?php endforeach; ?>
     </div>
 </section>
 

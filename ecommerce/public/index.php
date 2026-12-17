@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/../app/models/categorie.php';
 require __DIR__ . '/../app/helpers.php';
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');

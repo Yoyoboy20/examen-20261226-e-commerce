@@ -2,10 +2,14 @@
 
 function page($vue, $donnees = [])
 {
-    $cats = $donnees['categories'] ?? [];
+    $categories = liste_categories();
 
-    Flight::render('partials/header', ['categories' => $cats], 'header');
-    Flight::render('partials/footer', [], 'footer');
-    Flight::render($vue, $donnees, 'contenu');
+    Flight::render('partials/header', ['categories' => $categories], 'header');
+    Flight::render('partials/footer', ['categories' => $categories], 'footer');
+    Flight::render(
+        $vue,
+        array_merge($donnees, ['categories' => $categories]),
+        'contenu'
+    );
     Flight::render('layout', ['titre' => $donnees['titre'] ?? 'Accueil']);
 }
